@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KisanSetu — Smart Mandi Procurement & Direct DBT Portal</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23066849'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<!-- TOP HEADER -->
+<header class="topbar">
+    <div class="brand">
+        <div class="logo" aria-hidden="true">🌾</div>
+        <div>
+            <div class="brand-row">
+                <h2>KisanSetu</h2>
+                <span class="badge-beta">Rajasthan AgriTech</span>
+            </div>
+            <span class="brand-sub" data-i18n="brand_sub">Smart Mandi Procurement & Direct DBT Portal</span>
+        </div>
+    </div>
+
+    <div class="topbar-actions">
+        <!-- LANGUAGE SWITCHER: HINDI + RAJASTHANI + ENGLISH -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+            <button type="button" class="lang-btn active" data-lang="hi" onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
+            <button type="button" class="lang-btn" data-lang="rj" onclick="setLanguage('rj')">🏜️ राजस्थानी</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🌐 EN</button>
+        </div>
+
+        <button type="button" class="voice-btn" id="voiceBtn" title="Listen in Hindi / Rajasthani">
+            <span id="voiceIcon">🔊</span>
+            <span data-i18n="voice_btn">सुनें</span>
+        </button>
+
+        <button type="button" class="alert-pill" onclick="showSection('alerts')" title="Weather & Mandi Alerts">
+            🔔 <span id="alertCount">0</span>
+        </button>
+
+        <div class="status-pill"><span class="dot"></span> <span data-i18n="system_online">Online</span></div>
+    </div>
+</header>
+
+<!-- HERO IMPACT STRIP -->
+<section class="hero-strip">
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <span class="hero-kicker" data-i18n="hero_kicker">🚀 डिजिटल मंडी क्रांति • e-NAM & MSP Ready</span>
+            <h1 data-i18n="hero_title">सीधी मंडी बुकिंग, पारदर्शी तुलाई और 48 घंटे में DBT भुगतान</h1>
+            <p data-i18n="hero_desc">बिना लंबी कतार के मंडी स्लॉट बुक करें, लाइव क्वालिटी व तौल रसीद डाउनलोड करें और सरकारी योजनाओं का लाभ पाएं।</p>
+            <div class="hero-cta-row">
+                <button type="button" class="btn-amber" onclick="showSection('booking')">📅 <span data-i18n="cta_book">अभी स्लॉट बुक करें</span></button>
+                <button type="button" class="btn-outline-light" onclick="showSection('status')">🚚 <span data-i18n="cta_track">टोकन ट्रैक करें</span></button>
+                <button type="button" class="btn-outline-light" onclick="showSection('farmer')">👨‍🌾 <span data-i18n="cta_farmer">मेरा डैशबोर्ड</span></button>
+            </div>
+        </div>
+        <div class="hero-metrics">
+            <div class="hero-metric">
+                <span>🏛️ <em data-i18n="hm_mandis">सक्रिय मंडियां</em></span>
+                <strong id="heroMandis">6</strong>
+            </div>
+            <div class="hero-metric">
+                <span>👨‍🌾 <em data-i18n="hm_farmers">पंजीकृत किसान</em></span>
+                <strong id="heroFarmers">4+</strong>
+            </div>
+            <div class="hero-metric">
+                <span>💳 <em data-i18n="hm_dbt">कुल DBT भुगतान</em></span>
+                <strong id="heroDbt">₹1,06,700</strong>
+            </div>
+            <div class="hero-metric">
+                <span>⚡ <em data-i18n="hm_payout">DBT स्पीड</em></span>
+                <strong>24-48 Hr</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+        <button type="button" class="nav-tab active" data-section="farmer" onclick="showSection('farmer')">
+            <span>👨‍🌾</span> <em data-i18n="nav_farmer">किसान डैशबोर्ड</em>
+        </button>
+        <button type="button" class="nav-tab" data-section="booking" onclick="showSection('booking')">
+            <span>📅</span> <em data-i18n="nav_booking">स्लॉट बुकिंग</em>
+        </button>
+        <button type="button" class="nav-tab" data-section="status" onclick="showSection('status')">
+            <span>🚚</span> <em data-i18n="nav_tracking">लाइव ट्रैकिंग व रसीद</em>
+        </button>
+        <button type="button" class="nav-tab" data-section="alerts" onclick="showSection('alerts')">
+            <span>🌤️</span> <em data-i18n="nav_alerts">मौसम व अलर्ट</em>
+        </button>
+        <button type="button" class="nav-tab" data-section="schemes" onclick="showSection('schemes')">
+            <span>🏛️</span> <em data-i18n="nav_schemes">सरकारी योजनाएं</em>
+        </button>
+        <button type="button" class="nav-tab" data-section="calculator" onclick="showSection('calculator')">
+            <span>🧮</span> <em data-i18n="nav_calc">MSP कैलकुलेटर</em>
+        </button>
+        <button type="button" class="nav-tab nav-admin" data-section="admin" onclick="showSection('admin')">
+            <span>🛡️</span> <em data-i18n="nav_admin">मंडी एडमिन</em>
+        </button>
+    </div>
+</nav>
+
+<main>
+
+<!-- =========================================================
+     1. FARMER PERSONAL DASHBOARD
+     ========================================================= -->
+<section id="farmer" class="section active">
+    <div class="card">
+        <div class="section-header">
+            <div>
+                <h2 data-i18n="fd_title">👨‍🌾 किसान पर्सनल डैशबोर्ड</h2>
+                <p data-i18n="fd_sub">अपना मोबाइल नंबर डालकर अपनी सभी बुकिंग, पेंडिंग टोकन और DBT पेमेंट हिस्ट्री देखें।</p>
+            </div>
+            <div class="quick-chips">
+                <span class="chip-label" data-i18n="demo_farmer_lbl">डेमो किसान:</span>
+                <button type="button" class="chip-btn" onclick="loadFarmerDashboard('9812345678')">Rameshwar (9812345678)</button>
+                <button type="button" class="chip-btn" onclick="loadFarmerDashboard('9876543210')">Kanaram (9876543210)</button>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input id="farmerMobileSearch" type="tel" maxlength="10" value="9812345678" placeholder="10-digit Mobile Number (e.g. 9812345678)">
+            <button type="button" class="primary-btn" onclick="loadFarmerDashboard()">🔍 <span data-i18n="fd_load_btn">डैशबोर्ड खोलें</span></button>
+        </div>
+
+        <div id="farmerProfileBanner" class="farmer-banner" style="display:none;"></div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">📦</div>
+                <div>
+                    <span data-i18n="fd_total_bookings">कुल बुकिंग</span>
+                    <strong id="fdTotalBookings">0</strong>
+                </div>
+            </div>
+            <div class="kpi-card amber">
+                <div class="kpi-icon">⏳</div>
+                <div>
+                    <span data-i18n="fd_pending_tokens">पेंडिंग टोकन</span>
+                    <strong id="fdPendingTokens">0</strong>
+                </div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-icon">✅</div>
+                <div>
+                    <span data-i18n="fd_completed">पूर्ण खरीद</span>
+                    <strong id="fdCompleted">0</strong>
+                </div>
+            </div>
+            <div class="kpi-card blue">
+                <div class="kpi-icon">💳</div>
+                <div>
+                    <span data-i18n="fd_total_paid">प्राप्त DBT राशि</span>
+                    <strong id="fdTotalPaid">₹0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="split-grid">
+            <div class="sub-panel">
+                <h3 data-i18n="fd_active_tokens_title">🎫 मेरे टोकन और स्लॉट्स</h3>
+                <div id="farmerBookingsList" class="list-stack"></div>
+            </div>
+            <div class="sub-panel">
+                <h3 data-i18n="fd_payment_history_title">💰 DBT पेमेंट हिस्ट्री</h3>
+                <div id="farmerPaymentHistory" class="table-wrap"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     2. ADVANCED MANDI SLOT BOOKING
+     ========================================================= -->
+<section id="booking" class="section">
+    <div class="card">
+        <div class="section-header">
+            <div>
+                <h2 data-i18n="bk_title">📅 एडवांस मंडी स्लॉट बुकिंग</h2>
+                <p data-i18n="bk_sub">मंडी-वार लाइव स्लॉट देखें, डेली लिमिट चेक करें और PDF टोकन डाउनलोड करें।</p>
+            </div>
+            <button type="button" class="secondary-btn" onclick="detectNearestMandi()">📍 <span data-i18n="bk_gps_btn">नज़दीकी मंडी खोजें (GPS)</span></button>
+        </div>
+
+        <div id="gpsResultBanner" class="info-banner" style="display:none;"></div>
+
+        <form id="bookingForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="farmer_name" data-i18n="lbl_name">किसान का नाम *</label>
+                    <input id="farmer_name" type="text" placeholder="e.g. Rameshwar Choudhary" required>
+                </div>
+
+                <div class="field">
+                    <label for="mobile"><span data-i18n="lbl_mobile">मोबाइल नंबर *</span> <span id="otpBadge" class="otp-badge"></span></label>
+                    <div class="otp-input-group">
+                        <input id="mobile" type="tel" maxlength="10" placeholder="9812345678" required>
+                        <button type="button" id="sendOtpBtn" class="otp-btn" onclick="sendOTP()">📲 OTP</button>
+                    </div>
+                    <div id="otpSection" class="otp-box" style="display:none;">
+                        <small id="demoOtpHint" class="demo-otp-hint"></small>
+                        <div class="otp-verify-row">
+                            <input id="otp_input" type="text" maxlength="4" inputmode="numeric" placeholder="4-digit OTP">
+                            <button type="button" id="verifyOtpBtn" class="otp-btn verify-btn" onclick="verifyOTP()">✅ Verify</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="kisan_id" data-i18n="lbl_kisan_id">किसान ID / जन आधार (Optional)</label>
+                    <input id="kisan_id" type="text" placeholder="e.g. RJ-BKN-48921">
+                </div>
+
+                <div class="field">
+                    <label for="mandi" data-i18n="lbl_mandi">खरीद मंडी चुनें *</label>
+                    <select id="mandi" required><option value="">Select Purchase Mandi</option></select>
+                </div>
+
+                <div class="field">
+                    <label for="crop" data-i18n="lbl_crop">फसल (Crop) *</label>
+                    <select id="crop" required><option value="">Select Fasal</option></select>
+                </div>
+
+                <div class="field">
+                    <label for="quantity" data-i18n="lbl_qty">अनुमानित मात्रा (Quintals) *</label>
+                    <input id="quantity" type="number" min="1" max="500" value="40" required>
+                </div>
+
+                <div class="field">
+                    <label for="village" data-i18n="lbl_village">गांव / तहसील *</label>
+                    <input id="village" type="text" placeholder="e.g. Nokha, Bikaner" required>
+                </div>
+
+                <div class="field">
+                    <label for="vehicle_type" data-i18n="lbl_vtype">वाहन प्रकार *</label>
+                    <select id="vehicle_type" required>
+                        <option value="Tractor Trolley">🚜 Tractor Trolley</option>
+                        <option value="Mini Truck">🚚 Mini Truck</option>
+                        <option value="Truck">🚛 Truck</option>
+                        <option value="Pickup Van">🛻 Pickup Van</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="vehicle_number" data-i18n="lbl_vnum">वाहन नंबर *</label>
+                    <input id="vehicle_number" type="text" placeholder="e.g. RJ-07-TA-4412" required>
+                </div>
+
+                <div class="field">
+                    <label for="booking_date" data-i18n="lbl_date">स्लॉट तारीख *</label>
+                    <input id="booking_date" type="date" required>
+                </div>
+
+                <div class="field">
+                    <label for="bank_last4" data-i18n="lbl_bank">आधार बैंक खाते के अंतिम 4 अंक *</label>
+                    <input id="bank_last4" type="text" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="e.g. 4821" required>
+                </div>
+            </div>
+
+            <!-- DAILY LIMIT + VISUAL SLOT PICKER -->
+            <div class="slot-availability-panel">
+                <div class="daily-limit-header">
+                    <div>
+                        <strong data-i18n="bk_slots_title">🕒 मंडी-वार उपलब्ध टाइम स्लॉट्स और डेली बुकिंग लिमिट</strong>
+                        <p id="dailyLimitText" class="muted">मंडी और तारीख चुनें...</p>
+                    </div>
+                    <span id="dailyLimitBadge" class="pill-badge">-- / --</span>
+                </div>
+                <div class="progress-track"><div id="dailyLimitBar" class="progress-fill" style="width:0%"></div></div>
+                <input type="hidden" id="slot" required>
+                <div id="slotCardsGrid" class="slot-cards-grid"></div>
+            </div>
+
+            <div class="amount-box">
+                <div class="money-icon">₹</div>
+                <div>
+                    <span data-i18n="bk_est_msp">अनुमानित MSP भुगतान</span>
+                    <h2 id="amount">₹ 0</h2>
+                    <p id="mspText">Select crop to calculate MSP</p>
+                </div>
+            </div>
+
+            <button class="primary-btn full-btn" type="submit" id="submitBtn">✅ <span data-i18n="bk_submit">स्लॉट कन्फर्म करें व टोकन पाएं</span></button>
+        </form>
+    </div>
+</section>
+
+<!-- =========================================================
+     3 & 7. LIVE PROCUREMENT TRACKING + QUALITY & WEIGHMENT
+     ========================================================= -->
+<section id="status" class="section">
+    <div class="card">
+        <div class="section-header">
+            <div>
+                <h2 data-i18n="tr_title">🚚 लाइव प्रोक्योरमेंट ट्रैकिंग व क्वालिटी रसीद</h2>
+                <p data-i18n="tr_sub">6-स्टेज लाइव स्टेटस, तुलाई रसीद, क्वालिटी रिपोर्ट और प्रोक्योरमेंट रसीद (PDF) देखें।</p>
+            </div>
+            <div class="quick-chips">
+                <span class="chip-label" data-i18n="sample_tokens_lbl">डेमो टोकन:</span>
+                <button type="button" class="chip-btn" onclick="quickTrack('KS-260929-001')">KS-260929-001 (Paid)</button>
+                <button type="button" class="chip-btn" onclick="quickTrack('KS-261203-002')">KS-261203-002 (Quality)</button>
+                <button type="button" class="chip-btn" onclick="quickTrack('KS-261203-003')">KS-261203-003 (Completed)</button>
+                <button type="button" class="chip-btn" onclick="quickTrack('KS-261203-004')">KS-261203-004 (Confirmed)</button>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input id="tokenSearch" type="text" placeholder="e.g. KS-260929-001" value="KS-260929-001">
+            <button type="button" class="primary-btn" onclick="searchToken()">🔎 <span data-i18n="tr_search_btn">ट्रैक करें</span></button>
+        </div>
+
+        <div id="tokenResult"></div>
+    </div>
+</section>
+
+<!-- =========================================================
+     5. WEATHER & MANDI ALERTS
+     ========================================================= -->
+<section id="alerts" class="section">
+    <div class="card">
+        <div class="section-header">
+            <div>
+                <h2 data-i18n="al_title">🌤️ मौसम अपडेट और मंडी अलर्ट्स</h2>
+                <p data-i18n="al_sub">राजस्थान की मंडियों का मौसम, मंडी शेड्यूल सूचना, स्लॉट रिमाइंडर और पेमेंट अलर्ट्स।</p>
+            </div>
+            <div class="filter-pills">
+                <button type="button" class="filter-pill active" onclick="filterAlerts('all', this)" data-i18n="al_all">सभी</button>
+                <button type="button" class="filter-pill" onclick="filterAlerts('weather', this)" data-i18n="al_weather">मौसम</button>
+                <button type="button" class="filter-pill" onclick="filterAlerts('mandi_schedule', this)" data-i18n="al_schedule">मंडी शेड्यूल</button>
+                <button type="button" class="filter-pill" onclick="filterAlerts('slot_reminder', this)" data-i18n="al_reminder">स्लॉट रिमाइंडर</button>
+                <button type="button" class="filter-pill" onclick="filterAlerts('payment', this)" data-i18n="al_payment">पेमेंट अलर्ट</button>
+            </div>
+        </div>
+
+        <h3 class="sub-heading" data-i18n="al_weather_heading">☀️ मंडी-वार मौसम व फसल सलाह</h3>
+        <div id="weatherGrid" class="weather-grid"></div>
+
+        <h3 class="sub-heading" style="margin-top:26px;" data-i18n="al_feed_heading">📢 लाइव नोटिफिकेशन व अलर्ट फीड</h3>
+        <div id="alertsFeed" class="list-stack"></div>
+    </div>
+</section>
+
+<!-- =========================================================
+     8. GOVERNMENT SCHEMES SECTION
+     ========================================================= -->
+<section id="schemes" class="section">
+    <div class="card">
+        <div class="section-header">
+            <div>
+                <h2 data-i18n="sc_title">🏛️ किसान सरकारी योजनाएं व MSP जानकारी</h2>
+                <p data-i18n="sc_sub">PM-KISAN, न्यूनतम समर्थन मूल्य (MSP), e-NAM और राजस्थान कृषि योजनाओं की पूरी जानकारी।</p>
+            </div>
+            <div class="filter-pills">
+                <button type="button" class="filter-pill active" onclick="filterSchemes('all', this)">All Schemes</button>
+                <button type="button" class="filter-pill" onclick="filterSchemes('Central', this)">Central (भारत सरकार)</button>
+                <button type="button" class="filter-pill" onclick="filterSchemes('Rajasthan', this)">Rajasthan State</button>
+            </div>
+        </div>
+
+        <div id="schemesGrid" class="schemes-grid"></div>
+
+        <h3 class="sub-heading" style="margin-top:28px;" data-i18n="sc_msp_table">🌾 वर्तमान MSP दरें (Rabi & Kharif)</h3>
+        <div id="mspTableWrap" class="table-wrap"></div>
+    </div>
+</section>
+
+<!-- =========================================================
+     MSP CALCULATOR
+     ========================================================= -->
+<section id="calculator" class="section">
+    <div class="card">
+        <div class="section-header">
+            <div>
+                <h2 data-i18n="calc_title">🧮 MSP व मंडी भाव कैलकुलेटर</h2>
+                <p data-i18n="calc_sub">सरकारी MSP और खुले बाजार भाव की तुलना करके अपनी उपज की सही कीमत जानें।</p>
+            </div>
+        </div>
+        <div class="calc-grid">
+            <div class="calc-inputs">
+                <div class="field">
+                    <label for="calcCrop" data-i18n="lbl_crop">फसल चुनें</label>
+                    <select id="calcCrop"></select>
+                </div>
+                <div class="field" style="margin-top:14px;">
+                    <label for="calcQuantity" data-i18n="lbl_qty">मात्रा (Quintals)</label>
+                    <input id="calcQuantity" type="number" value="50" min="1" max="1000">
+                </div>
+            </div>
+            <div class="calc-output">
+                <div class="calc-stat-box primary">
+                    <span data-i18n="calc_msp_val">अनुमानित MSP मूल्य</span>
+                    <strong id="calcAmount">₹0</strong>
+                </div>
+                <div class="calc-stat-box">
+                    <span data-i18n="calc_mkt_val">खुला मंडी भाव अनुमान</span>
+                    <strong id="calcMarketAmount">₹0</strong>
+                </div>
+                <div class="calc-stat-box highlight">
+                    <span data-i18n="calc_benefit">MSP पर अतिरिक्त लाभ</span>
+                    <strong id="calcDiff">₹0</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     4. MANDI ADMIN DASHBOARD
+     ========================================================= -->
+<section id="admin" class="section">
+    <div class="card">
+        <div class="section-header">
+            <div>
+                <h2 data-i18n="ad_title">🛡️ मंडी एडमिन व प्रोक्योरमेंट कंट्रोल</h2>
+                <p data-i18n="ad_sub">पंजीकृत किसान, आज की बुकिंग, फसल-वार खरीद, उपलब्ध स्लॉट्स और पेंडिंग पेमेंट मैनेज करें।</p>
+            </div>
+            <div id="adminLockBadge" class="pill-badge">🔒 Locked (Demo PIN: 1234)</div>
+        </div>
+
+        <!-- ADMIN UNLOCK BOX -->
+        <div id="adminLoginBox" class="admin-login-box">
+            <p data-i18n="ad_pin_prompt">मंडी ऑपरेटर पैनल अनलॉक करने के लिए Admin PIN डालें (Demo PIN: <strong>1234</strong>):</p>
+            <div class="search-bar" style="max-width:420px; margin-top:12px;">
+                <input id="adminPinInput" type="password" maxlength="10" value="1234" placeholder="Admin PIN (1234)">
+                <button type="button" class="primary-btn" onclick="unlockAdmin()">🔓 Unlock Admin</button>
+            </div>
+        </div>
+
+        <!-- ADMIN CONTENT -->
+        <div id="adminContent" style="display:none;">
+            <div class="kpi-grid five">
+                <div class="kpi-card"><div class="kpi-icon">👨‍🌾</div><div><span data-i18n="ad_reg_farmers">पंजीकृत किसान</span><strong id="adFarmers">0</strong></div></div>
+                <div class="kpi-card"><div class="kpi-icon">📅</div><div><span data-i18n="ad_today_bk">आज की बुकिंग</span><strong id="adToday">0</strong></div></div>
+                <div class="kpi-card green"><div class="kpi-icon">🎫</div><div><span data-i18n="ad_avail_slots">उपलब्ध स्लॉट्स (आज)</span><strong id="adAvailSlots">0</strong></div></div>
+                <div class="kpi-card amber"><div class="kpi-icon">⏳</div><div><span data-i18n="ad_pend_pay">पेंडिंग पेमेंट</span><strong id="adPendingPay">₹0</strong></div></div>
+                <div class="kpi-card blue"><div class="kpi-icon">💳</div><div><span data-i18n="ad_disbursed">कुल DBT भुगतान</span><strong id="adDisbursed">₹0</strong></div></div>
+            </div>
+
+            <div class="split-grid" style="margin-top:24px;">
+                <div class="sub-panel">
+                    <h3 data-i18n="ad_crop_proc">🌾 फसल-वार प्रोक्योरमेंट (Crop-wise)</h3>
+                    <div id="adminCropBars" class="bars-list"></div>
+                </div>
+                <div class="sub-panel">
+                    <h3 data-i18n="ad_mandi_slots">🏛️ मंडी-वार उपलब्ध स्लॉट्स (आज)</h3>
+                    <div id="adminMandiSlots" class="bars-list"></div>
+                </div>
+            </div>
+
+            <div class="sub-panel" style="margin-top:24px;">
+                <div class="panel-top-row">
+                    <h3 data-i18n="ad_queue_title">🚚 लाइव मंडी कतार, क्वालिटी व पेमेंट एक्शन</h3>
+                    <button type="button" class="secondary-btn" onclick="loadAdminDashboard()">🔄 Refresh</button>
+                </div>
+                <div id="adminBookingsTable" class="table-wrap"></div>
+            </div>
+
+            <!-- BROADCAST MANDI ALERT -->
+            <div class="sub-panel" style="margin-top:24px;">
+                <h3 data-i18n="ad_broadcast_title">📢 नया मंडी शेड्यूल / मौसम अलर्ट भेजें</h3>
+                <div class="form-grid" style="margin-top:12px;">
+                    <div class="field">
+                        <label>Alert Type</label>
+                        <select id="alertTypeInput">
+                            <option value="mandi_schedule">Mandi Schedule</option>
+                            <option value="weather">Weather Advisory</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Title</label>
+                        <input id="alertTitleInput" type="text" placeholder="e.g. Bikaner Mandi Gate-3 Open">
+                    </div>
+                    <div class="field">
+                        <label>Message</label>
+                        <input id="alertMsgInput" type="text" placeholder="Details for farmers...">
+                    </div>
+                </div>
+                <button type="button" class="primary-btn" style="margin-top:14px;" onclick="publishAlert()">📤 Publish Alert</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <strong>🌾 KisanSetu — Rajasthan Smart Mandi Platform</strong>
+            <p data-i18n="footer_desc">किसानों को पारदर्शी मंडी बुकिंग, डिजिटल तुलाई और त्वरित MSP भुगतान से जोड़ने की पहल।</p>
+        </div>
+        <div class="footer-links">
+            <span>📞 Kisan Call Center: <strong>1800-180-1551</strong></span>
+            <span>🏛️ Raj Kisan Helpline: <strong>181</strong></span>
+            <span>💻 Ready for Render Cloud</span>
+        </div>
+    </div>
+</footer>
+
+<!-- TOKEN CONFIRMATION MODAL -->
+<div id="tokenModal" class="modal">
+    <div class="modal-box">
+        <button type="button" class="close" onclick="closeModal()">×</button>
+        <div class="success-icon">🎉</div>
+        <h2 data-i18n="mod_confirmed">स्लॉट कन्फर्म हो गया!</h2>
+        <p data-i18n="mod_sub">आपका डिजिटल मंडी टोकन तैयार है। मंडी गेट पर यह QR कोड दिखाएं।</p>
+        <div id="tokenDetails"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn-amber" id="modalPdfBtn">📄 Download Token PDF</button>
+            <button type="button" class="primary-btn" id="modalTrackBtn">🚚 View Live Tracking</button>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN QUALITY & WEIGHMENT MODAL -->
+<div id="inspectionModal" class="modal">
+    <div class="modal-box wide">
+        <button type="button" class="close" onclick="closeInspectionModal()">×</button>
+        <h2>⚖️ Crop Quality & Weighment Entry</h2>
+        <p id="inspTokenLabel" class="muted" style="margin-bottom:14px;"></p>
+        <input type="hidden" id="inspBookingId">
+        <div class="form-grid two-col" style="text-align:left;">
+            <div class="field"><label>Gross Weight (Qtl)</label><input id="inspGross" type="number" step="0.1" required></div>
+            <div class="field"><label>Tare Weight (Qtl)</label><input id="inspTare" type="number" step="0.1" value="24.0" required></div>
+            <div class="field"><label>Accepted Qty (Qtl)</label><input id="inspAccepted" type="number" step="0.1" required></div>
+            <div class="field"><label>Rejected Qty (Qtl)</label><input id="inspRejected" type="number" step="0.1" value="0"></div>
+            <div class="field"><label>Moisture (%)</label><input id="inspMoisture" type="number" step="0.1" value="10.5"></div>
+            <div class="field"><label>Foreign Matter (%)</label><input id="inspForeign" type="number" step="0.1" value="0.5"></div>
+            <div class="field"><label>Quality Grade</label>
+                <select id="inspGrade">
+                    <option value="Grade A (FAQ)">Grade A (FAQ)</option>
+                    <option value="Grade B">Grade B</option>
+                    <option value="Sub-Standard">Sub-Standard</option>
+                </select>
+            </div>
+            <div class="field"><label>Rejection / Quality Note</label><input id="inspReason" type="text" placeholder="e.g. Clean FAQ grain"></div>
+        </div>
+        <div class="modal-actions" style="margin-top:20px;">
+            <button type="button" class="primary-btn" onclick="saveInspection()">💾 Save Quality & Weighment</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="app.js"></script>
+</body>
+</html>

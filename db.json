@@ -1,0 +1,536 @@
+{
+  "mandis": [
+    {
+      "id": "M001",
+      "name": "Bikaner Krishi Mandi",
+      "name_hi": "बीकानेर कृषि मंडी",
+      "district": "Bikaner",
+      "state": "Rajasthan",
+      "lat": 28.0229,
+      "lng": 73.3119,
+      "daily_limit": 40,
+      "slot_capacity": 10,
+      "open_time": "08:00 AM - 06:30 PM",
+      "helpline": "0151-2201450"
+    },
+    {
+      "id": "M002",
+      "name": "Nagaur Krishi Mandi",
+      "name_hi": "नागौर कृषि मंडी",
+      "district": "Nagaur",
+      "state": "Rajasthan",
+      "lat": 27.2020,
+      "lng": 73.7339,
+      "daily_limit": 36,
+      "slot_capacity": 9,
+      "open_time": "08:30 AM - 06:00 PM",
+      "helpline": "01582-240312"
+    },
+    {
+      "id": "M003",
+      "name": "Bhinmal Krishi Mandi",
+      "name_hi": "भीनमाल कृषि मंडी",
+      "district": "Jalore",
+      "state": "Rajasthan",
+      "lat": 25.0044,
+      "lng": 72.2660,
+      "daily_limit": 32,
+      "slot_capacity": 8,
+      "open_time": "09:00 AM - 06:00 PM",
+      "helpline": "02969-220188"
+    },
+    {
+      "id": "M004",
+      "name": "Sikar Krishi Mandi",
+      "name_hi": "सीकर कृषि मंडी",
+      "district": "Sikar",
+      "state": "Rajasthan",
+      "lat": 27.6094,
+      "lng": 75.1399,
+      "daily_limit": 44,
+      "slot_capacity": 11,
+      "open_time": "08:00 AM - 06:30 PM",
+      "helpline": "01572-251904"
+    },
+    {
+      "id": "M005",
+      "name": "Kota Bhama Shah Mandi",
+      "name_hi": "कोटा भामाशाह मंडी",
+      "district": "Kota",
+      "state": "Rajasthan",
+      "lat": 25.1800,
+      "lng": 75.8648,
+      "daily_limit": 60,
+      "slot_capacity": 15,
+      "open_time": "07:30 AM - 07:00 PM",
+      "helpline": "0744-2361120"
+    },
+    {
+      "id": "M006",
+      "name": "Sri Ganganagar Mandi",
+      "name_hi": "श्रीगंगानगर अनाज मंडी",
+      "district": "Sri Ganganagar",
+      "state": "Rajasthan",
+      "lat": 29.9038,
+      "lng": 73.8772,
+      "daily_limit": 52,
+      "slot_capacity": 13,
+      "open_time": "08:00 AM - 06:30 PM",
+      "helpline": "0154-2440921"
+    }
+  ],
+  "crops": [
+    {
+      "id": "C001",
+      "name": "Wheat",
+      "name_hi": "गेहूं",
+      "name_rj": "कणक (गेहूं)",
+      "msp": 2425,
+      "market_rate": 2380,
+      "season": "Rabi",
+      "icon": "🌾",
+      "max_moisture": 12.0
+    },
+    {
+      "id": "C002",
+      "name": "Pearl Millet (Bajra)",
+      "name_hi": "बाजरा",
+      "name_rj": "बाजरी",
+      "msp": 2625,
+      "market_rate": 2490,
+      "season": "Kharif",
+      "icon": "🌿",
+      "max_moisture": 14.0
+    },
+    {
+      "id": "C003",
+      "name": "Cotton",
+      "name_hi": "कपास",
+      "name_rj": "नरमा / कपास",
+      "msp": 7710,
+      "market_rate": 7550,
+      "season": "Kharif",
+      "icon": "☁️",
+      "max_moisture": 10.0
+    },
+    {
+      "id": "C004",
+      "name": "Mustard",
+      "name_hi": "सरसों",
+      "name_rj": "सरस्यूं / राई",
+      "msp": 5950,
+      "market_rate": 5840,
+      "season": "Rabi",
+      "icon": "🌼",
+      "max_moisture": 8.0
+    },
+    {
+      "id": "C005",
+      "name": "Gram (Chana)",
+      "name_hi": "चना",
+      "name_rj": "चणा",
+      "msp": 5650,
+      "market_rate": 5520,
+      "season": "Rabi",
+      "icon": "🫘",
+      "max_moisture": 12.0
+    },
+    {
+      "id": "C006",
+      "name": "Guar Seed",
+      "name_hi": "ग्वार",
+      "name_rj": "ग्वार फली",
+      "msp": 5450,
+      "market_rate": 5390,
+      "season": "Kharif",
+      "icon": "🌱",
+      "max_moisture": 10.0
+    }
+  ],
+  "slots": [
+    "09:00 AM - 11:00 AM",
+    "11:00 AM - 01:00 PM",
+    "02:00 PM - 04:00 PM",
+    "04:00 PM - 06:00 PM"
+  ],
+  "farmers": [
+    {
+      "mobile": "9812345678",
+      "name": "Rameshwar Choudhary",
+      "kisan_id": "RJ-BKN-48921",
+      "village": "Nokha, Bikaner",
+      "bank_last4": "4821",
+      "registered_at": "2026-09-12T10:15:00"
+    },
+    {
+      "mobile": "9876543210",
+      "name": "Kanaram Meena",
+      "kisan_id": "RJ-NGR-31045",
+      "village": "Merta Road, Nagaur",
+      "bank_last4": "7734",
+      "registered_at": "2026-10-04T09:20:00"
+    },
+    {
+      "mobile": "9414011223",
+      "name": "Bhagwati Devi Bishnoi",
+      "kisan_id": "RJ-JLR-22890",
+      "village": "Bhinmal, Jalore",
+      "bank_last4": "1905",
+      "registered_at": "2026-11-11T11:45:00"
+    },
+    {
+      "mobile": "9785099887",
+      "name": "Mahendra Singh Shekhawat",
+      "kisan_id": "RJ-SKR-55412",
+      "village": "Laxmangarh, Sikar",
+      "bank_last4": "6620",
+      "registered_at": "2026-11-20T08:30:00"
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "KSB001A1",
+      "token": "KS-260929-001",
+      "farmer_name": "Rameshwar Choudhary",
+      "mobile": "9812345678",
+      "aadhaar": "451288904821",
+      "kisan_id": "RJ-BKN-48921",
+      "mandi_id": "M001",
+      "mandi_name": "Bikaner Krishi Mandi",
+      "district": "Bikaner",
+      "state": "Rajasthan",
+      "crop_id": "C001",
+      "crop_name": "Wheat",
+      "crop_name_hi": "गेहूं",
+      "quantity": 45,
+      "msp": 2425,
+      "estimated_amount": 109125,
+      "vehicle_type": "Tractor Trolley",
+      "vehicle_number": "RJ-07-TA-4412",
+      "date": "2026-11-28",
+      "slot": "09:00 AM - 11:00 AM",
+      "village": "Nokha, Bikaner",
+      "bank_last4": "4821",
+      "status": "Payment Processed",
+      "quality": {
+        "status": "Passed (FAQ)",
+        "moisture": 10.8,
+        "foreign_matter": 0.6,
+        "grade": "Grade A (FAQ)",
+        "inspector": "Vikram Rathore (QCO-14)",
+        "remarks": "Clean grain within moisture limit"
+      },
+      "weighment": {
+        "status": "Completed",
+        "receipt_no": "WR-BKN-261128-01",
+        "gross_weight": 68.5,
+        "tare_weight": 24.0,
+        "net_weight": 44.5,
+        "accepted_qty": 44.0,
+        "rejected_qty": 0.5,
+        "rejection_reason": "0.5 Qtl chaff/damaged grain separated",
+        "weighbridge_id": "WB-BKN-02"
+      },
+      "jform": {
+        "status": "Generated",
+        "receipt_no": "PR-KS-260929-001",
+        "generated_at": "2026-11-28T13:40:00"
+      },
+      "dbt": {
+        "status": "Paid",
+        "amount": 106700,
+        "ref_no": "DBT-2026-984120",
+        "paid_at": "2026-11-29T11:15:00"
+      },
+      "created_at": "2026-11-27T16:10:00"
+    },
+    {
+      "booking_id": "KSB002B2",
+      "token": "KS-261203-002",
+      "farmer_name": "Rameshwar Choudhary",
+      "mobile": "9812345678",
+      "aadhaar": "451288904821",
+      "kisan_id": "RJ-BKN-48921",
+      "mandi_id": "M001",
+      "mandi_name": "Bikaner Krishi Mandi",
+      "district": "Bikaner",
+      "state": "Rajasthan",
+      "crop_id": "C004",
+      "crop_name": "Mustard",
+      "crop_name_hi": "सरसों",
+      "quantity": 30,
+      "msp": 5950,
+      "estimated_amount": 178500,
+      "vehicle_type": "Tractor Trolley",
+      "vehicle_number": "RJ-07-TA-4412",
+      "date": "2026-12-03",
+      "slot": "11:00 AM - 01:00 PM",
+      "village": "Nokha, Bikaner",
+      "bank_last4": "4821",
+      "status": "Quality Check",
+      "quality": {
+        "status": "In Progress",
+        "moisture": 7.6,
+        "foreign_matter": 0.9,
+        "grade": "Grade A (Oil 41%)",
+        "inspector": "Vikram Rathore (QCO-14)",
+        "remarks": "Moisture within 8% norm; final grading under verification"
+      },
+      "weighment": {
+        "status": "Completed",
+        "receipt_no": "WR-BKN-261203-02",
+        "gross_weight": 54.0,
+        "tare_weight": 24.0,
+        "net_weight": 30.0,
+        "accepted_qty": 29.5,
+        "rejected_qty": 0.5,
+        "rejection_reason": "0.5 Qtl immature pods filtered",
+        "weighbridge_id": "WB-BKN-01"
+      },
+      "jform": {
+        "status": "Pending",
+        "receipt_no": null,
+        "generated_at": null
+      },
+      "dbt": {
+        "status": "Pending",
+        "amount": 175525,
+        "ref_no": null,
+        "paid_at": null
+      },
+      "created_at": "2026-12-02T17:30:00"
+    },
+    {
+      "booking_id": "KSB003C3",
+      "token": "KS-261203-003",
+      "farmer_name": "Kanaram Meena",
+      "mobile": "9876543210",
+      "aadhaar": "662311097734",
+      "kisan_id": "RJ-NGR-31045",
+      "mandi_id": "M002",
+      "mandi_name": "Nagaur Krishi Mandi",
+      "district": "Nagaur",
+      "state": "Rajasthan",
+      "crop_id": "C002",
+      "crop_name": "Pearl Millet (Bajra)",
+      "crop_name_hi": "बाजरा",
+      "quantity": 60,
+      "msp": 2625,
+      "estimated_amount": 157500,
+      "vehicle_type": "Mini Truck",
+      "vehicle_number": "RJ-21-GC-8821",
+      "date": "2026-12-03",
+      "slot": "09:00 AM - 11:00 AM",
+      "village": "Merta Road, Nagaur",
+      "bank_last4": "7734",
+      "status": "Procurement Completed",
+      "quality": {
+        "status": "Passed (FAQ)",
+        "moisture": 11.4,
+        "foreign_matter": 0.5,
+        "grade": "Grade A (FAQ)",
+        "inspector": "Sunita Yadav (QCO-08)",
+        "remarks": "Good grain size & moisture"
+      },
+      "weighment": {
+        "status": "Completed",
+        "receipt_no": "WR-NGR-261203-03",
+        "gross_weight": 92.0,
+        "tare_weight": 32.0,
+        "net_weight": 60.0,
+        "accepted_qty": 60.0,
+        "rejected_qty": 0.0,
+        "rejection_reason": "None",
+        "weighbridge_id": "WB-NGR-01"
+      },
+      "jform": {
+        "status": "Generated",
+        "receipt_no": "PR-KS-261203-003",
+        "generated_at": "2026-12-03T10:50:00"
+      },
+      "dbt": {
+        "status": "Pending",
+        "amount": 157500,
+        "ref_no": null,
+        "paid_at": null
+      },
+      "created_at": "2026-12-02T19:00:00"
+    },
+    {
+      "booking_id": "KSB004D4",
+      "token": "KS-261203-004",
+      "farmer_name": "Bhagwati Devi Bishnoi",
+      "mobile": "9414011223",
+      "aadhaar": "891234501905",
+      "kisan_id": "RJ-JLR-22890",
+      "mandi_id": "M003",
+      "mandi_name": "Bhinmal Krishi Mandi",
+      "district": "Jalore",
+      "state": "Rajasthan",
+      "crop_id": "C003",
+      "crop_name": "Cotton",
+      "crop_name_hi": "कपास",
+      "quantity": 25,
+      "msp": 7710,
+      "estimated_amount": 192750,
+      "vehicle_type": "Truck",
+      "vehicle_number": "RJ-16-GA-3109",
+      "date": "2026-12-03",
+      "slot": "02:00 PM - 04:00 PM",
+      "village": "Bhinmal, Jalore",
+      "bank_last4": "1905",
+      "status": "Booking Confirmed",
+      "quality": {
+        "status": "Pending",
+        "moisture": null,
+        "foreign_matter": null,
+        "grade": null,
+        "inspector": null,
+        "remarks": null
+      },
+      "weighment": {
+        "status": "Pending",
+        "receipt_no": null,
+        "gross_weight": null,
+        "tare_weight": null,
+        "net_weight": null,
+        "accepted_qty": null,
+        "rejected_qty": null,
+        "rejection_reason": null,
+        "weighbridge_id": null
+      },
+      "jform": {
+        "status": "Pending",
+        "receipt_no": null,
+        "generated_at": null
+      },
+      "dbt": {
+        "status": "Pending",
+        "amount": 192750,
+        "ref_no": null,
+        "paid_at": null
+      },
+      "created_at": "2026-12-03T06:45:00"
+    }
+  ],
+  "buyerBids": [
+    {
+      "id": "BID-401",
+      "buyerName": "Marwar Agro Traders",
+      "crop": "Mustard",
+      "quantityQtl": 120,
+      "offeredPrice": 6020,
+      "mandi": "Bikaner Krishi Mandi",
+      "status": "Active"
+    },
+    {
+      "id": "BID-402",
+      "buyerName": "Shekhawati Mills Pvt Ltd",
+      "crop": "Wheat",
+      "quantityQtl": 250,
+      "offeredPrice": 2460,
+      "mandi": "Sikar Krishi Mandi",
+      "status": "Active"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "ALT-01",
+      "type": "weather",
+      "mandi_id": "M001",
+      "title": "Bikaner & Nagaur Clear Sky Alert",
+      "title_hi": "बीकानेर व नागौर: मौसम साफ, फसल सुखाने के लिए अनुकूल",
+      "message": "Dry weather expected for next 48 hours (Temp 24°C, Humidity 28%). Safe for open trolley transport.",
+      "priority": "normal",
+      "created_at": "2026-12-03T06:00:00"
+    },
+    {
+      "id": "ALT-02",
+      "type": "mandi_schedule",
+      "mandi_id": "M002",
+      "title": "Nagaur Mandi Extra Weighbridge Gate-2 Open",
+      "title_hi": "नागौर मंडी: गेट-2 पर अतिरिक्त कांटा (Weighbridge) शुरू",
+      "message": "Morning slot 09:00 AM - 11:00 AM now processes 2x faster with Gate-2 digital weighbridge.",
+      "priority": "high",
+      "created_at": "2026-12-03T07:15:00"
+    },
+    {
+      "id": "ALT-03",
+      "type": "weather",
+      "mandi_id": "M006",
+      "title": "Sri Ganganagar Morning Fog Advisory",
+      "title_hi": "श्रीगंगानगर: सुबह हल्के कोहरे की चेतावनी",
+      "message": "Morning fog until 8:30 AM. Use tarpaulin cover on wheat/cotton trolleys to avoid moisture rise.",
+      "priority": "warning",
+      "created_at": "2026-12-03T05:30:00"
+    }
+  ],
+  "schemes": [
+    {
+      "id": "SCH-PMKISAN",
+      "category": "Central",
+      "name": "PM-KISAN Samman Nidhi Yojana",
+      "name_hi": "पीएम-किसान सम्मान निधि योजना",
+      "benefit": "₹6,000 per year (3 installments of ₹2,000 via DBT)",
+      "eligibility": "All landholding farmer families with valid Aadhaar e-KYC and land records.",
+      "documents": "Aadhaar Card, Bank Passbook, Jamabandi / Land Record",
+      "portal": "https://pmkisan.gov.in",
+      "helpline": "155261 / 011-24300606"
+    },
+    {
+      "id": "SCH-MSP",
+      "category": "Central",
+      "name": "Minimum Support Price (MSP) Procurement",
+      "name_hi": "न्यूनतम समर्थन मूल्य (MSP) खरीद गारंटी",
+      "benefit": "Guaranteed government floor price for Rabi & Kharif crops with direct 48-hr DBT payout.",
+      "eligibility": "Registered farmers on e-Procurement / Kisan Setu with FAQ grade produce.",
+      "documents": "Kisan ID / Jan Aadhaar, Bank Account, Slot Token",
+      "portal": "https://agricoop.nic.in",
+      "helpline": "1800-180-1551"
+    },
+    {
+      "id": "SCH-ENAM",
+      "category": "Central",
+      "name": "e-NAM (National Agriculture Market)",
+      "name_hi": "ई-नाम (राष्ट्रीय कृषि बाजार)",
+      "benefit": "Pan-India online mandi trading, transparent e-auction, and digital quality assaying.",
+      "eligibility": "Farmers registered with any e-NAM integrated APMC Mandi in Rajasthan.",
+      "documents": "Aadhaar, Bank Details, Mobile Number",
+      "portal": "https://enam.gov.in",
+      "helpline": "1800-270-0224"
+    },
+    {
+      "id": "SCH-RAJ-KSY",
+      "category": "Rajasthan",
+      "name": "Mukhyamantri Krishak Sathi Sahayata Yojana",
+      "name_hi": "मुख्यमंत्री कृषक साथी सहायता योजना (राजस्थान)",
+      "benefit": "Financial assistance up to ₹2,00,000 in case of accidental death/injury during farming or mandi operations.",
+      "eligibility": "Farmers and agricultural laborers of Rajasthan.",
+      "documents": "Jan Aadhaar, Ration Card, Incident / Medical Report",
+      "portal": "https://rajkisan.rajasthan.gov.in",
+      "helpline": "181 (Rajasthan Sampark)"
+    },
+    {
+      "id": "SCH-RAJ-TARBANDI",
+      "category": "Rajasthan",
+      "name": "Rajasthan Tarbandi (Farm Fencing) Yojana",
+      "name_hi": "राजस्थान तारबंदी योजना (फसल सुरक्षा)",
+      "benefit": "Up to 50%-70% subsidy (max ₹40,000 - ₹48,000) for 400m wire fencing to protect crops from stray animals.",
+      "eligibility": "Farmers in Rajasthan owning at least 1.5 hectare (or 0.5 ha for ST/SC/small farmers) land.",
+      "documents": "Jan Aadhaar, Jamabandi Nakal (latest 6 months), Bank Details",
+      "portal": "https://rajkisan.rajasthan.gov.in",
+      "helpline": "0141-2922613"
+    },
+    {
+      "id": "SCH-RAJ-URJA",
+      "category": "Rajasthan",
+      "name": "Mukhyamantri Kisan Mitra Urja Yojana",
+      "name_hi": "मुख्यमंत्री किसान मित्र ऊर्जा योजना (बिजली सब्सिडी)",
+      "benefit": "₹1,000/month (up to ₹12,000/year) electricity bill subsidy for metered agricultural connections.",
+      "eligibility": "Metered agricultural electricity consumers in Rajasthan.",
+      "documents": "Electricity Bill, Aadhaar, Bank Account linked with Jan Aadhaar",
+      "portal": "https://energy.rajasthan.gov.in",
+      "helpline": "1800-180-6507"
+    }
+  ]
+}
